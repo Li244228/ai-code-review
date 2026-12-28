@@ -1,6 +1,6 @@
 from types import SimpleNamespace
 
-from diff_parser import parse_pr, make_batches, numbered_diff
+from diff_parser import make_batches, numbered_diff, parse_pr
 
 PATCH = "@@ -1,2 +1,3 @@\n import os\n+import sys\n x = 1"
 

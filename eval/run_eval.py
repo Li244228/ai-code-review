@@ -68,7 +68,9 @@ def run_once(cases, selftest):
         if selftest:
             issues, usage = selftest_review(c)
         else:
-            from reviewer import review  # imported lazily so --selftest needs no API key
+            from reviewer import (
+                review,  # imported lazily so --selftest needs no API key
+            )
             issues, usage = review(numbered_diff(c["diff"]))
         hits, fp = match(c["bugs"], issues)
         rows.append({

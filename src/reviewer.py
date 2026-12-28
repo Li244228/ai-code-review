@@ -47,7 +47,7 @@ class Settings:
     language: str = "Japanese"
 
     @classmethod
-    def from_env(cls) -> "Settings":
+    def from_env(cls) -> Settings:
         e = os.environ
         return cls(
             api_key=e["LLM_API_KEY"],

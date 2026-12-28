@@ -112,8 +112,8 @@ def main():
     mean = lambda k: statistics.mean(s[k] for s in sums)
     lines = [
         "# Evaluation report", "",
-        f"- cases: {len(cases)} ({sum(1 for c in cases if c['bugs'])} buggy / "
-        f"{sum(1 for c in cases if not c['bugs'])} clean), runs: {len(sums)}",
+        (f"- cases: {len(cases)} ({sum(1 for c in cases if c['bugs'])} buggy / "
+         f"{sum(1 for c in cases if not c['bugs'])} clean), runs: {len(sums)}"),
         f"- **Bug recall**: {mean('recall'):.0%}",
         f"- **False-positive rate** (unmatched findings / all findings): {mean('fp_rate'):.0%}",
         f"- **Clean-case false alarms** (clean diffs with >=1 finding): {mean('clean_alarm'):.0%}",

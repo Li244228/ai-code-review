@@ -1,0 +1,12 @@
+diff --git a/app/payment_client.py b/app/payment_client.py
+--- a/app/payment_client.py
++++ b/app/payment_client.py
+@@ -2,7 +2,7 @@
+ import requests
+ 
+ BASE_URL = "https://api.example-pay.com/v1"
+-API_KEY = os.environ["PAY_API_KEY"]
++API_KEY = "sk_live_AbCdEf1234567890GhIjKl"
+ 
+ 
+ def charge(amount, currency="jpy"):

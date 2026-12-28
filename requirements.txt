@@ -1,0 +1,5 @@
+PyGithub>=2.3
+unidiff>=0.7.5
+openai>=1.30
+pydantic>=2.5
+PyYAML>=6.0

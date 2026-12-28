@@ -1,0 +1,12 @@
+diff --git a/app/download.py b/app/download.py
+--- a/app/download.py
++++ b/app/download.py
+@@ -5,3 +5,8 @@ app = Flask(__name__)
+ UPLOAD_DIR = "/var/app/uploads"
+ 
+ 
++@app.route("/download")
++def download():
++    filename = request.args.get("file")
++    path = os.path.join(UPLOAD_DIR, filename)
++    return send_file(path)

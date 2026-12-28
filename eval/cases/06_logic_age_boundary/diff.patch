@@ -1,0 +1,14 @@
+diff --git a/app/premium.py b/app/premium.py
+--- a/app/premium.py
++++ b/app/premium.py
+@@ -1,9 +1,9 @@
+ def age_band(age: int) -> str:
+     """Rate bands: 18-39 -> A, 40-64 -> B, 65 and over -> C."""
+     if age < 18:
+         raise ValueError("not insurable")
+     if age < 40:
+         return "A"
+-    if age < 65:
++    if age <= 65:
+         return "B"
+     return "C"

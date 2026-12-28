@@ -1,0 +1,16 @@
+diff --git a/src/main/java/com/example/policy/PolicyService.java b/src/main/java/com/example/policy/PolicyService.java
+--- a/src/main/java/com/example/policy/PolicyService.java
++++ b/src/main/java/com/example/policy/PolicyService.java
+@@ -8,4 +8,12 @@ public class PolicyService {
+     public PolicyService(Map<String, Policy> policyCache) {
+         this.policyCache = policyCache;
+     }
++
++    public int getPremium(String policyId) {
++        Policy policy = policyCache.get(policyId);
++        if (policy == null) {
++            throw new IllegalArgumentException("Unknown policy: " + policyId);
++        }
++        return policy.getMonthlyPremium();
++    }
+ }

@@ -1,0 +1,2 @@
+{"id": "06_logic_age_boundary", "description": "Off-by-one: age 65 wrongly falls in band B (spec says 65+ is C)",
+ "bugs": [{"file": "app/premium.py", "line_start": 7, "line_end": 8, "category": "logic"}]}

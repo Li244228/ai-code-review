@@ -1,0 +1,2 @@
+{"id": "01_npe_map_get", "description": "Map.get result dereferenced without null check (Java)",
+ "bugs": [{"file": "src/main/java/com/example/policy/PolicyService.java", "line_start": 13, "line_end": 14, "category": "null_pointer"}]}

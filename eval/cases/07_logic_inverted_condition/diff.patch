@@ -1,0 +1,13 @@
+diff --git a/src/main/java/com/example/claim/ClaimService.java b/src/main/java/com/example/claim/ClaimService.java
+--- a/src/main/java/com/example/claim/ClaimService.java
++++ b/src/main/java/com/example/claim/ClaimService.java
+@@ -1,8 +1,8 @@
+ public class ClaimService {
+     private static final long AUTO_APPROVE_LIMIT = 100_000L; // yen
+ 
+     // Claims at or under the limit are auto-approved; larger ones need manual review.
+     public boolean canAutoApprove(Claim claim) {
+-        return claim.getAmount() <= AUTO_APPROVE_LIMIT;
++        return claim.getAmount() >= AUTO_APPROVE_LIMIT;
+     }
+ }

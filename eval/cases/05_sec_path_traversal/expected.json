@@ -1,0 +1,2 @@
+{"id": "05_sec_path_traversal", "description": "User-supplied filename joined to path without validation (Flask)",
+ "bugs": [{"file": "app/download.py", "line_start": 10, "line_end": 12, "category": "security"}]}

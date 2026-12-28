@@ -1,0 +1,13 @@
+diff --git a/src/components/UserCard.jsx b/src/components/UserCard.jsx
+--- a/src/components/UserCard.jsx
++++ b/src/components/UserCard.jsx
+@@ -1,8 +1,9 @@
+ import React from 'react';
+ // user.profile is optional: SSO users have no profile until first edit
+ export function UserCard({ user }) {
+   return (
+     <div className="card">
++      <h3>{user.profile.displayName}</h3>
+       <p>{user.email}</p>
+     </div>
+   );

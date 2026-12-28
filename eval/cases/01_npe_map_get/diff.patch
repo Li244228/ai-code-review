@@ -1,0 +1,13 @@
+diff --git a/src/main/java/com/example/policy/PolicyService.java b/src/main/java/com/example/policy/PolicyService.java
+--- a/src/main/java/com/example/policy/PolicyService.java
++++ b/src/main/java/com/example/policy/PolicyService.java
+@@ -8,4 +8,9 @@ public class PolicyService {
+     public PolicyService(Map<String, Policy> policyCache) {
+         this.policyCache = policyCache;
+     }
++
++    public int getPremium(String policyId) {
++        Policy policy = policyCache.get(policyId);
++        return policy.getMonthlyPremium();
++    }
+ }

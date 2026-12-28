@@ -1,0 +1,2 @@
+{"id": "07_logic_inverted_condition", "description": "Comparison inverted: large claims auto-approved, contradicts comment",
+ "bugs": [{"file": "src/main/java/com/example/claim/ClaimService.java", "line_start": 6, "line_end": 6, "category": "logic"}]}

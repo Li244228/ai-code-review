@@ -1,0 +1,14 @@
+diff --git a/src/main/java/com/example/policy/PolicyRepository.java b/src/main/java/com/example/policy/PolicyRepository.java
+--- a/src/main/java/com/example/policy/PolicyRepository.java
++++ b/src/main/java/com/example/policy/PolicyRepository.java
+@@ -8,4 +8,10 @@ public class PolicyRepository {
+     public PolicyRepository(Connection conn) {
+         this.conn = conn;
+     }
++
++    public ResultSet findByHolderName(String name) throws SQLException {
++        String sql = "SELECT * FROM policies WHERE holder_name = '" + name + "'";
++        Statement stmt = conn.createStatement();
++        return stmt.executeQuery(sql);
++    }
+ }

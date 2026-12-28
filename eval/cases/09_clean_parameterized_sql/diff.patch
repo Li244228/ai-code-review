@@ -1,0 +1,10 @@
+diff --git a/app/repo.py b/app/repo.py
+--- a/app/repo.py
++++ b/app/repo.py
+@@ -1,3 +1,6 @@
+ import sqlite3
+ 
+ 
++def find_by_holder_name(conn: sqlite3.Connection, name: str):
++    cur = conn.execute("SELECT * FROM policies WHERE holder_name = ?", (name,))
++    return cur.fetchall()

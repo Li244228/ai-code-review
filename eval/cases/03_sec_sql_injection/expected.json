@@ -1,0 +1,2 @@
+{"id": "03_sec_sql_injection", "description": "SQL built by string concatenation with user input (Java/JDBC)",
+ "bugs": [{"file": "src/main/java/com/example/policy/PolicyRepository.java", "line_start": 13, "line_end": 15, "category": "security"}]}

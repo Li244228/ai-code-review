@@ -83,10 +83,10 @@ def build_summary(rs: ReviewSet, issues: list[Issue], unplaced: list[Issue],
         lines += [f"> Diff truncated: only the first {rs.changed_lines} changed lines were reviewed.", ""]
     if n_batches and failed == n_batches:
         lines += ["> The model API was unavailable, so this review was skipped. The job itself is not affected.", ""]
-    elif failed:
-        lines += [f"> {failed} of {n_batches} review requests failed; results may be incomplete.", ""]
-    elif not issues and n_batches:
-        lines += ["No issues found in the reviewed changes. This is a first-pass screening, not a guarantee.", ""]
+        if failed:
+            lines += [f"> {failed} of {n_batches} review requests failed; results may be incomplete.", ""]
+        elif not issues and n_batches:
+            lines += ["No issues found in the reviewed changes. This is a first-pass screening, not a guarantee.", ""]
     if unplaced:
         lines += ["### Findings that could not be attached to a line", ""]
         lines += [f"- `{i.file}:{i.line}` [{i.severity}/{i.category}] {i.message}" for i in unplaced]

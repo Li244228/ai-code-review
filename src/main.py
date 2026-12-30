@@ -93,6 +93,9 @@ def build_summary(rs: ReviewSet, issues: list[Issue], unplaced: list[Issue],
         lines += ["<details><summary>Skipped files</summary>", ""]
         lines += [f"- `{p}`: {SKIP_REASONS.get(r, r)}" for p, r in rs.skipped]
         lines += ["", "</details>"]
+    if rs.partial_files:
+        names = ", ".join(f"`{p}`" for p in rs.partial_files)
+        lines += [f"> Partially reviewed (please check the rest manually): {names}", ""]
     return "\n".join(lines)
 
 NOTICE = "> ⚠️ The latest run failed. The latest changes were NOT reviewed."

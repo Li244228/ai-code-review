@@ -52,6 +52,7 @@ class ReviewSet:
     skipped: list[tuple[str, str]] = field(default_factory=list)   # (path, reason)
     truncated: bool = False
     changed_lines: int = 0
+    partial_files: list[str] = field(default_factory=list)
 
 
 def parse_patch(patch_text: str, path: str | None = None) -> list[FileDiff]:
@@ -124,6 +125,8 @@ def parse_pr(pr_files, extra_patterns=(), max_lines: int = MAX_DIFF_LINES) -> Re
                 remaining -= used
                 rs.changed_lines += used
                 rs.truncated = rs.truncated or cut
+                if cut:
+                    rs.partial_files.append(path)
                 if used:
                     rs.files.append(fd)
     return rs

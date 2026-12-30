@@ -37,3 +37,4 @@ jobs:
           LLM_MODEL: ${{ vars.LLM_MODEL || 'gpt-4o-mini' }}
           PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
           REPO: ${{ github.repository }}
+          MAX_DIFF_LINES: ${{ vars.MAX_DIFF_LINES }}

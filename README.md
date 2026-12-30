@@ -19,7 +19,7 @@ Pull Request の変更差分を LLM でレビューし、**NullPointer・セキ�
 ```mermaid
 flowchart LR
   A[PR 作成・更新] --> B[差分を取得]
-  B --> C[機密ファイル除外<br>500行で切り詰め]
+  B --> C[機密ファイル除外<br>上限行数で切り詰め]
   C --> D[バッチ分割して<br>LLM に送信]
   D --> E[pydantic で検証<br>信頼度で絞り込み]
   E --> F[行コメントと<br>サマリーを投稿]

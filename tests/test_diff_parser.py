@@ -62,8 +62,16 @@ def test_batches_never_split_a_file():
     assert len(make_batches(rs.files, max_lines=1)) == 2
     assert len(make_batches(rs.files, max_lines=1000)) == 1
 
+
 def test_trailing_blank_context_line_is_kept():
     patch = "@@ -1,2 +1,3 @@\n import os\n+import sys\n "
     rs = parse_pr([f("a.py", patch)])
     assert rs.skipped == []
     assert rs.files[0].commentable == {1, 2, 3}
+
+
+def test_partially_reviewed_file_is_recorded():
+    patch = "@@ -0,0 +1,2 @@\n+x = 1\n+y = 2"
+    rs = parse_pr([f("a.py", patch), f("b.py", patch)], max_lines=3)
+    assert rs.partial_files == ["b.py"]
+    assert rs.changed_lines == 3

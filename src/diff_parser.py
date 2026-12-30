@@ -11,14 +11,14 @@ from unidiff.errors import UnidiffParseError
 
 from filters import classify_path, contains_secret
 
-MAX_DIFF_LINES = 500     # changed (+/-) lines per PR
-BATCH_LINES = 250        # rendered lines per LLM request
+MAX_DIFF_LINES = 500  # changed (+/-) lines per PR
+BATCH_LINES = 250  # rendered lines per LLM request
 
 
 @dataclass
 class DiffLine:
-    kind: str            # "+", "-" or " "
-    new_no: int | None   # line number in the NEW file (None for removed lines)
+    kind: str  # "+", "-" or " "
+    new_no: int | None  # line number in the NEW file (None for removed lines)
     text: str
 
 
@@ -49,9 +49,10 @@ class FileDiff:
 @dataclass
 class ReviewSet:
     files: list[FileDiff] = field(default_factory=list)
-    skipped: list[tuple[str, str]] = field(default_factory=list)   # (path, reason)
+    skipped: list[tuple[str, str]] = field(default_factory=list)  # (path, reason)
     truncated: bool = False
     changed_lines: int = 0
+    partial_files: list[str] = field(default_factory=list)
 
 
 def parse_patch(patch_text: str, path: str | None = None) -> list[FileDiff]:
@@ -107,7 +108,7 @@ def parse_pr(pr_files, extra_patterns=(), max_lines: int = MAX_DIFF_LINES) -> Re
         elif f.status == "removed":
             rs.skipped.append((path, "removed"))
         elif not f.patch:
-            rs.skipped.append((path, "no_patch"))          # binary or too large for the API
+            rs.skipped.append((path, "no_patch"))  # binary or too large for the API
         elif contains_secret(f.patch):
             rs.skipped.append((path, "secret_pattern_in_patch"))
         elif remaining <= 0:
@@ -124,6 +125,8 @@ def parse_pr(pr_files, extra_patterns=(), max_lines: int = MAX_DIFF_LINES) -> Re
                 remaining -= used
                 rs.changed_lines += used
                 rs.truncated = rs.truncated or cut
+                if cut:
+                    rs.partial_files.append(path)
                 if used:
                     rs.files.append(fd)
     return rs

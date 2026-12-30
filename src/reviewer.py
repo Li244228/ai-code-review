@@ -116,7 +116,7 @@ class Reviewer:
                     {"role": "user", "content": self.prompt["retry_message"]},
                 ]
         kept = [i for i in result.issues if i.confidence >= self.s.confidence_threshold]
-        print(f"filtered by confidence: {len(result.issues) - len(kept)}")
+        print(f"[ai-code-review] filtered by confidence: {len(result.issues) - len(kept)}")
         return kept, usage
 
 

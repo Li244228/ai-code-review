@@ -113,7 +113,8 @@ def main() -> None:
         return
 
     repo, pr, files = fetch_pr(os.environ["REPO"], int(os.environ["PR_NUMBER"]), os.environ["GITHUB_TOKEN"])
-    rs = parse_pr(files, load_reviewignore())
+    max_lines = int(os.getenv("MAX_DIFF_LINES") or 500)
+    rs = parse_pr(files, load_reviewignore(), max_lines)
     settings = Settings.from_env()
     reviewer = Reviewer(settings)
 
